@@ -1,0 +1,27 @@
+# 各服务中的 application.yml
+server:
+  port: 8080 # 或 8082, 8083 等
+
+spring:
+  application:
+    name: business-service # 对应修改为各服务名称
+  cloud:
+    zookeeper:
+      connect-string: 192.168.0.104:2181  # Zookeeper 地址
+      discovery:
+        instance-host: 192.168.0.102
+        instance-port: 8080
+
+seata:
+  enable-auto-data-source-proxy: false
+  application-id: ${spring.application.name}
+  tx-service-group: my-tx-group
+  service:
+    vgroup-mapping:
+      my-tx-group: default
+    grouplist:
+      default: 192.168.0.104:8091
+  config:
+    type: file
+  registry:
+    type: file

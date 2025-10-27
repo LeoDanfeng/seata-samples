@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: business-service-test
+  cloud:
+    zookeeper:
+      enabled: false
+
+seata:
+  enabled: false
+
+server:
+  port: 0
+
+logging:
+  level:
+    com.self.appreciation: DEBUG
